@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'VT323';
+  src: url('vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --wall: #1c1915;
+  --plastic: #d9d0bd;
+  --plastic-lo: #a99d86;
+  --ink: #2a251d;
+  --ink-soft: #6b604e;
+  --screen: #0c140e;
+  --phos: #8dffa6;
+  --phos-dim: #4f9e62;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 56px; }
+
+.monitor {
+  background: var(--screen);
+  border: 10px solid var(--plastic);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.monitor img { width: 72px; height: 72px; border-radius: 16px; image-rendering: pixelated; flex: none; }
+.monitor h1 {
+  margin: 0;
+  font: 400 44px/1 'VT323', ui-monospace, monospace;
+  color: var(--phos);
+  letter-spacing: 1px;
+}
+.monitor p { margin: 4px 0 0; color: var(--phos-dim); font-size: 14px; }
+
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+nav a {
+  background: var(--plastic);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 var(--plastic-lo);
+  font: 400 20px/1.2 'VT323', ui-monospace, monospace;
+  text-transform: uppercase;
+}
+nav a[aria-current] { background: var(--plastic-lo); }
+
+main {
+  background: var(--plastic);
+  border-radius: 8px;
+  padding: 8px 22px 22px;
+}
+main h2 { font: 400 28px/1.2 'VT323', ui-monospace, monospace; margin: 22px 0 6px; text-transform: uppercase; }
+main p, main li { font-size: 15px; }
+main a { color: var(--ink); }
+.meta { color: var(--ink-soft); font-size: 13px; }
+
+footer { color: var(--plastic-lo); font-size: 12px; margin-top: 18px; text-align: center; }
